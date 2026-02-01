@@ -1,0 +1,39 @@
+mode: standalone
+
+image:
+  repository: bitnamilegacy/minio
+
+clientImage:
+  repository: bitnamilegacy/minio-client
+
+auth:
+  rootUser: admin
+  rootPassword: minioadmin123
+
+defaultBuckets: "mlflow"
+
+service:
+  type: ClusterIP
+  ports:
+    api: 9000
+
+console:
+  enabled: true
+  image:
+    repository: bitnamilegacy/minio-object-browser
+  service:
+    type: ClusterIP
+    ports:
+      http: 9001
+
+persistence:
+  enabled: true
+  size: 10Gi
+
+resourcesPreset: "small"
+
+metrics:
+  enabled: true
+  serviceMonitor:
+    enabled: true
+    namespace: mlops

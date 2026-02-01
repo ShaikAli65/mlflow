@@ -1,0 +1,7 @@
+# Deprecated:
+# MLflow is now deployed from infra/k8s/mlflow-tracking.yaml using a custom
+# image defined in infra/mlflow/Dockerfile.
+#
+# The Bitnami MLflow chart remains removed from the deployment path because its
+# container supply changed and it became a poor fit for this local Kind-based
+# project.

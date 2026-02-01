@@ -1,0 +1,21 @@
+auth:
+  username: mlflow
+  password: mlflowpass123
+  database: mlflow
+
+architecture: standalone
+
+primary:
+  persistence:
+    enabled: true
+    size: 8Gi
+  resourcesPreset: "small"
+  service:
+    ports:
+      postgresql: 5432
+
+metrics:
+  enabled: true
+  serviceMonitor:
+    enabled: true
+    namespace: mlops
